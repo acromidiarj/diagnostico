@@ -1,0 +1,399 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteSuspended from '../components/SiteSuspended.astro';
+import { siteData } from '../data/site';
+
+const directWhatsappUrl = `https://wa.me/${siteData.brand.whatsappRaw}?text=${encodeURIComponent(
+  'Olá Acromidia! Vim pela página de diagnóstico de Vila Velha e quero conversar sobre minha presença digital.'
+)}`;
+---
+
+{
+  siteData.maintenance.siteSuspended ? (
+    <SiteSuspended />
+  ) : (
+    <Layout>
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-30 border-b border-white/10 bg-[#071A2F]/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+          <a
+            href={siteData.brand.domain}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-2xl font-extrabold tracking-tight text-white"
+            aria-label="Acromidia — Página inicial"
+          >
+            Acro<span class="text-[#00BFA5]">midia</span>
+          </a>
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline-flex items-center rounded-full border border-[#00BFA5]/35 bg-[#00BFA5]/15 px-3 py-1 text-xs font-semibold text-[#00BFA5]">
+              {siteData.brand.city} • Desde {siteData.brand.since}
+            </span>
+            <a
+              href="#diagnostico"
+              class="rounded-xl bg-[#8B5CF6] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-lg shadow-[#8B5CF6]/30 transition hover:bg-[#7C3AED]"
+            >
+              Diagnóstico Gratuito
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero + 3-Field Qualifying Form -->
+        <section class="py-12 sm:py-16">
+          <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 lg:grid-cols-12">
+            <!-- Left Column -->
+            <div class="lg:col-span-7">
+              <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00BFA5]">
+                Diagnóstico Digital B2B • {siteData.brand.city}
+              </p>
+              <h1 class="mb-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+                Pare de construir em terreno alugado. Coloque sua empresa no{' '}
+                <span class="text-[#00BFA5]">topo do Google em Vila Velha.</span>
+              </h1>
+              <p class="mb-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                Enquanto no Instagram você interrompe o lazer, quem pesquisa no Google já está pronto para contratar.
+                Criamos sites ultrarrápidos, otimizados para SEO e integrados ao seu WhatsApp e CRM.
+              </p>
+
+              <!-- Target Niches (Andromeda Semantic Signal) -->
+              <div class="mb-7 flex flex-wrap gap-2">
+                {siteData.niches.map((niche) => (
+                  <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200">
+                    {niche}
+                  </span>
+                ))}
+              </div>
+
+              <!-- Proof Bullets + Compact Optimized WebP Portrait -->
+              <div class="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                <ul class="space-y-3.5 sm:col-span-8">
+                  {siteData.heroProofs.map((item) => (
+                    <li class="flex items-start gap-3 text-sm sm:text-base text-slate-200">
+                      <span
+                        aria-hidden="true"
+                        class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00BFA5] text-xs font-black text-[#071A2F]"
+                      >
+                        ✓
+                      </span>
+                      <span>
+                        <strong class="text-white">{item.strong}</strong> {item.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="sm:col-span-4 flex justify-center sm:justify-end">
+                  <img
+                    src="/diagnostico/assets/img/hero-consultora-540.webp"
+                    srcset="/diagnostico/assets/img/hero-consultora-360.webp 360w, /diagnostico/assets/img/hero-consultora-540.webp 540w, /diagnostico/assets/img/hero-consultora-720.webp 720w"
+                    sizes="(max-width: 768px) 280px, 210px"
+                    alt="Empresária atendendo clientes qualificados via site e WhatsApp em Vila Velha"
+                    width="210"
+                    height="373"
+                    loading="eager"
+                    fetchpriority="high"
+                    class="w-44 sm:w-full max-w-[210px] rounded-2xl border border-white/15 object-cover shadow-2xl"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Anti-Curious 3-Field Form -->
+            <div class="lg:col-span-5">
+              <div
+                id="diagnostico"
+                class="rounded-2xl border border-[#8B5CF6]/45 bg-[#0D2540]/90 p-6 sm:p-7 shadow-2xl"
+              >
+                <h2 class="mb-1 text-xl font-extrabold text-white">Solicite seu Diagnóstico Gratuito</h2>
+                <p class="mb-5 text-sm text-slate-300">
+                  Preencha os 3 campos abaixo para receber a análise direto no WhatsApp da Acromidia.
+                </p>
+
+                <div
+                  id="formError"
+                  role="alert"
+                  class="mb-4 hidden rounded-xl border border-red-400/40 bg-red-500/15 px-3.5 py-2.5 text-xs font-medium text-red-200"
+                ></div>
+
+                <form id="leadForm" class="space-y-4" novalidate>
+                  <div>
+                    <label for="nome" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Seu nome *
+                    </label>
+                    <input
+                      id="nome"
+                      name="nome"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Ex.: Dra. Ana / Carlos Silva"
+                      class="w-full rounded-xl border border-white/15 bg-[#071A2F] px-3.5 py-3 text-sm text-white placeholder-slate-400 focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/40"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="whatsapp" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Seu WhatsApp com DDD *
+                    </label>
+                    <input
+                      id="whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      inputmode="numeric"
+                      required
+                      autocomplete="tel"
+                      placeholder="(27) 99999-9999"
+                      class="w-full rounded-xl border border-white/15 bg-[#071A2F] px-3.5 py-3 text-sm text-white placeholder-slate-400 focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/40"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="segmento" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Segmento da sua empresa *
+                    </label>
+                    <select
+                      id="segmento"
+                      name="segmento"
+                      required
+                      class="w-full rounded-xl border border-white/15 bg-[#071A2F] px-3.5 py-3 text-sm text-white focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/40"
+                    >
+                      <option value="">Selecione seu segmento...</option>
+                      {siteData.segmentOptions.map((opt) => (
+                        <option value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="empresa" class="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Nome da empresa ou site/Instagram (opcional)
+                    </label>
+                    <input
+                      id="empresa"
+                      name="empresa"
+                      type="text"
+                      placeholder="Ex.: Clínica Sorriso / @suamarca"
+                      class="w-full rounded-xl border border-white/15 bg-[#071A2F] px-3.5 py-3 text-sm text-white placeholder-slate-400 focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/40"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full cursor-pointer rounded-xl bg-[#8B5CF6] px-5 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-xl shadow-[#8B5CF6]/35 transition hover:bg-[#7C3AED]"
+                  >
+                    QUERO MEU DIAGNÓSTICO NO WHATSAPP
+                  </button>
+                </form>
+
+                <p class="mt-3 text-center text-xs text-slate-400">
+                  Atendimento humano direto • {siteData.brand.whatsappDisplay}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Serviços / Soluções -->
+        <section class="border-t border-white/10 py-14">
+          <div class="mx-auto max-w-6xl px-5">
+            <h2 class="mb-3 text-center text-2xl font-extrabold text-white sm:text-3xl">
+              Soluções completas para empresas que querem vender pelo digital
+            </h2>
+            <p class="mx-auto mb-10 max-w-2xl text-center text-sm sm:text-base text-slate-300">
+              Curtidas não pagam boleto. Estruturamos o ecossistema completo para transformar pesquisas no Google em
+              conversas reais no seu WhatsApp.
+            </p>
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {siteData.services.map((srv) => (
+                <article class="rounded-2xl border border-white/10 bg-[#0D2540]/70 p-6">
+                  <span class="mb-3 inline-block rounded-full bg-[#00BFA5]/15 px-3 py-1 text-xs font-bold text-[#00BFA5]">
+                    {srv.tag}
+                  </span>
+                  <h3 class="mb-2 text-lg font-bold text-white">{srv.title}</h3>
+                  <p class="text-sm leading-relaxed text-slate-300">{srv.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- Processo / Diferenciais -->
+        <section class="border-t border-white/10 py-14">
+          <div class="mx-auto max-w-6xl px-5">
+            <h2 class="mb-10 text-center text-2xl font-extrabold text-white sm:text-3xl">
+              Como funciona na prática
+            </h2>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {siteData.process.map((item) => (
+                <div class="rounded-2xl border border-white/10 bg-[#0D2540]/60 p-6">
+                  <div class="mb-3 text-3xl font-black text-[#00BFA5]">{item.step}</div>
+                  <h3 class="mb-2 text-lg font-bold text-white">{item.title}</h3>
+                  <p class="text-sm leading-relaxed text-slate-300">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ em <details> nativo -->
+        <section class="border-t border-white/10 py-14">
+          <div class="mx-auto max-w-3xl px-5">
+            <h2 class="mb-8 text-center text-2xl font-extrabold text-white sm:text-3xl">
+              Perguntas Frequentes
+            </h2>
+            <div class="space-y-3">
+              {siteData.faqs.map((faq) => (
+                <details class="group rounded-2xl border border-white/10 bg-[#0D2540]/70 p-5">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-white">
+                    <span>{faq.question}</span>
+                    <span class="text-xl font-bold text-[#00BFA5] transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- Sobre / Credibilidade + CTA Final -->
+        <section class="border-t border-white/10 py-14">
+          <div class="mx-auto max-w-5xl px-5">
+            <div class="rounded-3xl border border-white/15 bg-gradient-to-br from-[#00BFA5]/15 to-[#8B5CF6]/15 p-8 sm:p-10 text-center">
+              <p class="mb-2 text-xs font-bold uppercase tracking-widest text-[#00BFA5]">
+                Autoridade Comprovada • Desde {siteData.brand.since}
+              </p>
+              <h2 class="mb-3 text-2xl font-extrabold text-white sm:text-3xl">
+                Mais de 15 anos transformando presença digital em vendas reais
+              </h2>
+              <p class="mx-auto mb-6 max-w-2xl text-sm sm:text-base text-slate-300">
+                Atuando no {siteData.brand.region}, a Acromidia desenvolve sites profissionais, lojas virtuais,
+                sistemas sob medida e CRM integrado com suporte próximo de verdade.
+              </p>
+              <a
+                href="#diagnostico"
+                class="inline-flex items-center justify-center rounded-xl bg-[#8B5CF6] px-7 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-[#8B5CF6]/35 transition hover:bg-[#7C3AED]"
+              >
+                SOLICITAR MEU DIAGNÓSTICO AGORA
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-white/10 py-8 text-center text-xs sm:text-sm text-slate-400">
+        <div class="mx-auto max-w-6xl px-5">
+          <strong class="text-slate-200">{siteData.brand.legalName}</strong> • Desde {siteData.brand.since} •{' '}
+          <a
+            href={siteData.brand.domain}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#00BFA5] hover:underline"
+          >
+            acromidia.com
+          </a>{' '}
+          • WhatsApp:{' '}
+          <a
+            href={directWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#00BFA5] hover:underline"
+          >
+            {siteData.brand.whatsappDisplay}
+          </a>
+        </div>
+      </footer>
+
+      <!-- Floating WhatsApp Button -->
+      <a
+        href={directWhatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-whatsapp-click="floating"
+        aria-label="Falar com a Acromidia no WhatsApp"
+        class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition hover:scale-105"
+      >
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+          <path d="M16.04 3C9.4 3 4 8.38 4 15.02c0 2.38.7 4.7 2.02 6.68L4.7 28.9l7.42-1.94a11.96 11.96 0 0 0 3.92.66c6.64 0 12.04-5.38 12.04-12.02C28.08 8.38 22.68 3 16.04 3zm6.98 16.96c-.29.82-1.69 1.57-2.34 1.66-.6.09-1.36.13-2.2-.14-.51-.16-1.17-.38-2.01-.74-3.53-1.52-5.84-5.08-6.02-5.32-.18-.24-1.44-1.91-1.44-3.65 0-1.74.91-2.59 1.24-2.94.32-.35.71-.44.95-.44h.68c.22 0 .51-.08.8.61.3.71 1.01 2.46 1.1 2.64.09.18.15.39.03.63-.12.24-.18.39-.36.6-.18.21-.38.47-.54.63-.18.18-.36.37-.15.73.21.35.93 1.54 2 2.49 1.37 1.22 2.53 1.6 2.89 1.78.36.18.57.15.78-.09.21-.24.89-1.04 1.13-1.4.24-.35.48-.3.8-.18.33.12 2.08.98 2.44 1.16.36.18.6.27.69.42.09.15.09.86-.2 1.68z" />
+        </svg>
+      </a>
+
+      <!-- Form Handler + Conversion Events (Zero innerHTML, Zero eval) -->
+      <script is:inline define:vars={{ whatsappRaw: siteData.brand.whatsappRaw }}>
+        (function () {
+          var wppInput = document.getElementById('whatsapp');
+          if (wppInput) {
+            wppInput.addEventListener('input', function (e) {
+              var v = e.target.value.replace(/\D/g, '').slice(0, 11);
+              if (v.length > 6) {
+                v = '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
+              } else if (v.length > 2) {
+                v = '(' + v.slice(0, 2) + ') ' + v.slice(2);
+              }
+              e.target.value = v;
+            });
+          }
+
+          var form = document.getElementById('leadForm');
+          var errorBox = document.getElementById('formError');
+          if (form && errorBox) {
+            form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var nome = document.getElementById('nome').value.trim();
+              var whatsapp = document.getElementById('whatsapp').value.trim();
+              var digits = whatsapp.replace(/\D/g, '');
+              var segmento = document.getElementById('segmento').value.trim();
+              var empresa = document.getElementById('empresa').value.trim();
+
+              if (!nome || digits.length < 10 || !segmento) {
+                errorBox.textContent =
+                  'Por favor, preencha seu nome, WhatsApp com DDD e o segmento da sua empresa.';
+                errorBox.classList.remove('hidden');
+                return;
+              }
+              errorBox.classList.add('hidden');
+
+              if (typeof window.fbq === 'function') {
+                window.fbq('track', 'Lead', {
+                  content_name: 'Diagnostico Digital Vila Velha',
+                  content_category: segmento,
+                });
+              }
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: 'whatsapp_click',
+                lead_segment: segmento,
+                source: 'diagnostico_form',
+              });
+
+              var lines = [
+                'Olá Acromidia! Solicitei o diagnóstico digital gratuito em Vila Velha.',
+                '• Nome: ' + nome,
+                '• WhatsApp: ' + whatsapp,
+                '• Segmento: ' + segmento,
+              ];
+              if (empresa) lines.push('• Empresa/Site: ' + empresa);
+
+              var url = 'https://wa.me/' + whatsappRaw + '?text=' + encodeURIComponent(lines.join('\n'));
+              setTimeout(function () {
+                window.location.href = url;
+              }, 220);
+            });
+          }
+
+          document.querySelectorAll('[data-whatsapp-click]').forEach(function (el) {
+            el.addEventListener('click', function () {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: 'whatsapp_click',
+                source: el.getAttribute('data-whatsapp-click') || 'link',
+              });
+            });
+          });
+        })();
+      </script>
+    </Layout>
+  )
+}

@@ -1,0 +1,67 @@
+# ==============================================================================
+# Acromidia — /diagnostico/ (Apache / cPanel GoDaddy Hardened .htaccess)
+# ==============================================================================
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Bloquear métodos HTTP desnecessários (405 Method Not Allowed)
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|PUT|DELETE|PATCH|OPTIONS)$ [NC]
+  RewriteRule .* - [R=405,L]
+
+  # 2. Preservar AutoSSL /.well-known/ antes de qualquer redirect ou bloqueio
+  RewriteRule ^\.well-known/ - [L]
+
+  # 3. Redirect 301 canônico: http:// ou www.acromidia.com -> https://acromidia.com
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.acromidia\.com$ [NC]
+  RewriteRule ^(.*)$ https://acromidia.com%{REQUEST_URI} [R=301,L]
+
+  # 4. Bloquear dotfiles (.git, .env, .htaccess, .ftp-deploy-sync-state.json, etc.) -> 403
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+  # 5. Bloquear arquivos sensíveis (error_log, .log, .bak, .sql, package.json) -> 403
+  RewriteRule (^|/)(error_log|package\.json|package-lock\.json|composer\.json)$ - [F,L,NC]
+  RewriteRule \.(log|bak|sql|ini|sh|yml|yaml|toml)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # Headers de Segurança
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://wa.me;"
+
+  # Cache-Control
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2|webp|jpg|jpeg|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+</IfModule>

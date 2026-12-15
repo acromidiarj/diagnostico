@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { siteData } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteData.seo.title,
+  description = siteData.seo.description,
+} = Astro.props;
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: siteData.brand.legalName,
+  url: siteData.brand.pageUrl,
+  telephone: '+55-27-99710-1671',
+  email: siteData.brand.email,
+  foundingDate: siteData.brand.since,
+  areaServed: [
+    { '@type': 'City', name: 'Vila Velha' },
+    { '@type': 'State', name: 'Espírito Santo' },
+    { '@type': 'State', name: 'Rio de Janeiro' },
+  ],
+  sameAs: [siteData.brand.domain, siteData.brand.instagram],
+  description,
+};
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={siteData.brand.pageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/diagnostico/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={siteData.brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteData.brand.pageUrl} />
+    <meta property="og:image" content="https://acromidia.com/diagnostico/assets/img/hero-consultora-720.webp" />
+
+    <!-- Critical Preloads (Font + LCP Hero Image) -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/diagnostico/assets/fonts/inter-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/diagnostico/assets/img/hero-consultora-360.webp 360w, /diagnostico/assets/img/hero-consultora-540.webp 540w, /diagnostico/assets/img/hero-consultora-720.webp 720w"
+      imagesizes="(max-width: 768px) 320px, 420px"
+      fetchpriority="high"
+    />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body class="text-slate-100 antialiased selection:bg-[#8B5CF6]/40 selection:text-white">
+    <slot />
+
+    <!-- GTM & Meta Pixel deferred until window load (zero render-blocking) -->
+    <script is:inline define:vars={{ gtmId: siteData.tracking.gtmId, metaPixelId: siteData.tracking.metaPixelId }}>
+      window.addEventListener('load', function () {
+        if (gtmId) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var gtmScript = document.createElement('script');
+          gtmScript.async = true;
+          gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+          document.head.appendChild(gtmScript);
+        }
+        if (metaPixelId) {
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = true;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          window.fbq('init', metaPixelId);
+          window.fbq('track', 'PageView');
+        }
+      });
+    </script>
+  </body>
+</html>

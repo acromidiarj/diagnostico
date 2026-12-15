@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/diagnostico/assets/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #071A2F;
+  --navy-2: #0D2540;
+  --teal: #00BFA5;
+  --lilac: #8B5CF6;
+  --lilac-hover: #7C3AED;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #071A2F;
+  color: #F8FAFC;
+}
+
+body {
+  background: radial-gradient(circle at 15% 10%, #0F3554 0%, #071A2F 55%, #04101D 100%);
+  min-height: 100vh;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
