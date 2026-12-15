@@ -7,7 +7,7 @@ export const siteData = {
     city: 'Vila Velha • ES',
     region: 'Espírito Santo e Rio de Janeiro',
     domain: 'https://acromidia.com',
-    pageUrl: 'https://acromidia.com/diagnostico/',
+    pageUrl: 'https://diagnostico.acromidia.com/',
     email: 'contato@acromidia.com',
     whatsappDisplay: '(27) 99710-1671',
     whatsappRaw: '5527997101671',

@@ -38,7 +38,7 @@ const schemaOrg = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={siteData.brand.pageUrl} />
-    <link rel="icon" type="image/svg+xml" href="/diagnostico/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -47,21 +47,21 @@ const schemaOrg = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={siteData.brand.pageUrl} />
-    <meta property="og:image" content="https://acromidia.com/diagnostico/assets/img/hero-consultora-720.webp" />
+    <meta property="og:image" content="https://diagnostico.acromidia.com/assets/img/hero-consultora-720.webp" />
 
     <!-- Critical Preloads (Font + LCP Hero Image) -->
     <link
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/diagnostico/assets/fonts/inter-latin.woff2"
+      href="/assets/fonts/inter-latin.woff2"
       crossorigin
     />
     <link
       rel="preload"
       as="image"
       type="image/webp"
-      imagesrcset="/diagnostico/assets/img/hero-consultora-360.webp 360w, /diagnostico/assets/img/hero-consultora-540.webp 540w, /diagnostico/assets/img/hero-consultora-720.webp 720w"
+      imagesrcset="/assets/img/hero-consultora-360.webp 360w, /assets/img/hero-consultora-540.webp 540w, /assets/img/hero-consultora-720.webp 720w"
       imagesizes="(max-width: 768px) 320px, 420px"
       fetchpriority="high"
     />

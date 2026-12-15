@@ -14,10 +14,10 @@ DirectoryIndex index.html
   # 2. Preservar AutoSSL /.well-known/ antes de qualquer redirect ou bloqueio
   RewriteRule ^\.well-known/ - [L]
 
-  # 3. Redirect 301 canônico: http:// ou www.acromidia.com -> https://acromidia.com
+  # 3. Redirect 301 canônico: http:// ou www.diagnostico.acromidia.com -> https://diagnostico.acromidia.com
   RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\.acromidia\.com$ [NC]
-  RewriteRule ^(.*)$ https://acromidia.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.diagnostico\.acromidia\.com$ [NC]
+  RewriteRule ^(.*)$ https://diagnostico.acromidia.com%{REQUEST_URI} [R=301,L]
 
   # 4. Bloquear dotfiles (.git, .env, .htaccess, .ftp-deploy-sync-state.json, etc.) -> 403
   RewriteRule (^|/)\.(?!well-known/) - [F,L]

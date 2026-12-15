@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://acromidia.com/diagnostico/sitemap.xml
+Sitemap: https://diagnostico.acromidia.com/sitemap.xml
