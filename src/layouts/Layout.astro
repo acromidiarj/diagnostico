@@ -72,11 +72,38 @@ const schemaOrg = {
   <body class="text-slate-100 antialiased selection:bg-[#8B5CF6]/40 selection:text-white">
     <slot />
 
-    <!-- GTM & Meta Pixel deferred until window load (zero render-blocking) -->
-    <script is:inline define:vars={{ gtmId: siteData.tracking.gtmId, metaPixelId: siteData.tracking.metaPixelId }}>
+    <!-- Google Tag (GA4 + Google Ads), GTM & Meta Pixel deferred until window load (zero render-blocking) -->
+    <script
+      is:inline
+      define:vars={{
+        ga4Id: siteData.tracking.ga4Id,
+        googleAdsId: siteData.tracking.googleAdsId,
+        gtmId: siteData.tracking.gtmId,
+        metaPixelId: siteData.tracking.metaPixelId,
+      }}
+    >
+      window.dataLayer = window.dataLayer || [];
+      var primaryGtagId = ga4Id || googleAdsId;
+      if (primaryGtagId) {
+        window.gtag =
+          window.gtag ||
+          function () {
+            window.dataLayer.push(arguments);
+          };
+        window.gtag('js', new Date());
+        if (ga4Id) window.gtag('config', ga4Id);
+        if (googleAdsId) window.gtag('config', googleAdsId);
+      }
+
       window.addEventListener('load', function () {
+        if (primaryGtagId) {
+          var gtagScript = document.createElement('script');
+          gtagScript.async = true;
+          gtagScript.src =
+            'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryGtagId);
+          document.head.appendChild(gtagScript);
+        }
         if (gtmId) {
-          window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
           var gtmScript = document.createElement('script');
           gtmScript.async = true;

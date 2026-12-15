@@ -14,8 +14,11 @@ export const siteData = {
     instagram: 'https://www.instagram.com/acromidia/',
   },
   tracking: {
-    gtmId: '',       // Ex.: 'GTM-XXXXXXX' (carregado após evento load)
-    metaPixelId: '', // Ex.: '123456789012345' (dispara PageView e Lead no envio do formulário)
+    ga4Id: 'G-79DF3R68HE',           // Google Analytics 4 (Acromidia)
+    googleAdsId: 'AW-18607059253',   // Google Ads Tag (Acromidia 481-567-9456)
+    googleAdsConversionLabel: '',    // Rótulo de conversão de "Solicitar cotação" (preencher após leitura no painel Google Ads)
+    gtmId: '',                       // Mantido vazio para evitar disparo duplicado com gtag.js direto
+    metaPixelId: '',                 // Ex.: '123456789012345' (dispara PageView e Lead no envio do formulário)
   },
   maintenance: {
     siteSuspended: false,

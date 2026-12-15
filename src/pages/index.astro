@@ -307,6 +307,7 @@ const directWhatsappUrl = `https://wa.me/${siteData.brand.whatsappRaw}?text=${en
             href={directWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-whatsapp-click="footer"
             class="text-[#00BFA5] hover:underline"
           >
             {siteData.brand.whatsappDisplay}
@@ -329,7 +330,14 @@ const directWhatsappUrl = `https://wa.me/${siteData.brand.whatsappRaw}?text=${en
       </a>
 
       <!-- Form Handler + Conversion Events (Zero innerHTML, Zero eval) -->
-      <script is:inline define:vars={{ whatsappRaw: siteData.brand.whatsappRaw }}>
+      <script
+        is:inline
+        define:vars={{
+          whatsappRaw: siteData.brand.whatsappRaw,
+          googleAdsId: siteData.tracking.googleAdsId,
+          googleAdsConversionLabel: siteData.tracking.googleAdsConversionLabel,
+        }}
+      >
         (function () {
           var wppInput = document.getElementById('whatsapp');
           if (wppInput) {
@@ -369,7 +377,13 @@ const directWhatsappUrl = `https://wa.me/${siteData.brand.whatsappRaw}?text=${en
                   content_category: segmento,
                 });
               }
+
               window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: 'generate_lead',
+                lead_segment: segmento,
+                source: 'diagnostico_form',
+              });
               window.dataLayer.push({
                 event: 'whatsapp_click',
                 lead_segment: segmento,
@@ -385,19 +399,56 @@ const directWhatsappUrl = `https://wa.me/${siteData.brand.whatsappRaw}?text=${en
               if (empresa) lines.push('• Empresa/Site: ' + empresa);
 
               var url = 'https://wa.me/' + whatsappRaw + '?text=' + encodeURIComponent(lines.join('\n'));
-              setTimeout(function () {
+              var redirected = false;
+              var goToWhatsapp = function () {
+                if (redirected) return;
+                redirected = true;
                 window.location.href = url;
-              }, 220);
+              };
+
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'generate_lead', {
+                  event_category: 'diagnostico',
+                  event_label: segmento,
+                  lead_segment: segmento,
+                  source: 'diagnostico_form',
+                  transport_type: 'beacon',
+                });
+                if (googleAdsId && googleAdsConversionLabel) {
+                  window.gtag('event', 'conversion', {
+                    send_to: googleAdsId + '/' + googleAdsConversionLabel,
+                    transport_type: 'beacon',
+                    event_callback: goToWhatsapp,
+                  });
+                  setTimeout(goToWhatsapp, 600);
+                  return;
+                }
+              }
+
+              setTimeout(goToWhatsapp, 220);
             });
           }
 
           document.querySelectorAll('[data-whatsapp-click]').forEach(function (el) {
             el.addEventListener('click', function () {
+              var source = el.getAttribute('data-whatsapp-click') || 'link';
               window.dataLayer = window.dataLayer || [];
               window.dataLayer.push({
-                event: 'whatsapp_click',
-                source: el.getAttribute('data-whatsapp-click') || 'link',
+                event: 'click_whatsapp',
+                source: source,
               });
+              window.dataLayer.push({
+                event: 'whatsapp_click',
+                source: source,
+              });
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'click_whatsapp', {
+                  event_category: 'whatsapp',
+                  event_label: source,
+                  source: source,
+                  transport_type: 'beacon',
+                });
+              }
             });
           });
         })();
