@@ -417,6 +417,8 @@ const directWhatsappUrl = `https://wa.me/${siteData.brand.whatsappRaw}?text=${en
                 if (googleAdsId && googleAdsConversionLabel) {
                   window.gtag('event', 'conversion', {
                     send_to: googleAdsId + '/' + googleAdsConversionLabel,
+                    value: 1.0,
+                    currency: 'BRL',
                     transport_type: 'beacon',
                     event_callback: goToWhatsapp,
                   });
